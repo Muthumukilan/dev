@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Private Chat</title>
+    <script src="/webjars/sockjs-client/1.5.1/sockjs.min.js"></script>
+    <script src="/webjars/stomp-websocket/2.3.4/stomp.min.js"></script>
+</head>
+<body>
+<h2>Private Chat</h2>
+
+<label>Sender Username:</label>
+<input type="text" id="sender" placeholder="e.g. User1" />
+<br><br>
+
+<label>Receiver Username:</label>
+<input type="text" id="receiver" placeholder="e.g. User2" />
+<br><br>
+
+<label>Message:</label>
+<input type="text" id="message" placeholder="Type your message..." />
+<button onclick="sendMessage()">Send</button>
+
+<h3>Messages:</h3>
+<div id="messages"></div>
+
+<script>
+    var stompClient = null;
+    var currentUser = null;
+
+    function connect() {
+        currentUser = document.getElementById("sender").value.trim();
+        if (!currentUser) {
+            alert("Enter your sender username before connecting.");
+            return;
+        }
+
+        var socket = new SockJS('/ws?username=' + currentUser);
+        stompClient = Stomp.over(socket);
+
+        stompClient.connect({}, function (frame) {
+            console.log('Connected: ' + frame);
+
+            // Subscribe to private messages for current user
+            stompClient.subscribe('/user/queue/private', function (messageOutput) {
+                showMessage(JSON.parse(messageOutput.body));
+            });
+
+            logMessage("Connected as: " + currentUser);
+        });
+    }
+
+    function sendMessage() {
+        var messageContent = document.getElementById("message").value.trim();
+        var receiver = document.getElementById("receiver").value.trim();
+        var sender = document.getElementById("sender").value.trim();
+
+        if (!sender || !receiver || !messageContent) {
+            alert("Sender, receiver, and message must be filled.");
+            return;
+        }
+
+        if (!stompClient || !stompClient.connected) {
+            connect(); // Connect if not already connected
+            setTimeout(() => sendMessage(), 500); // Retry after connection
+            return;
+        }
+
+        const message = {
+            sender: sender,
+            receiver: receiver,
+            content: messageContent,
+            type: "PRIVATE"
+        };
+
+        stompClient.send("/app/chat.privateMessage", {}, JSON.stringify(message));
+        document.getElementById("message").value = '';
+    }
+
+    function showMessage(message) {
+        const messages = document.getElementById("messages");
+        messages.innerHTML += `<div><b>${message.sender} ➤</b> ${message.content}</div>`;
+    }
+
+    function logMessage(msg) {
+        const messages = document.getElementById("messages");
+        messages.innerHTML += `<div><i>${msg}</i></div>`;
+    }
+
+    // Optional: auto-connect when sender is filled
+    document.getElementById("sender").addEventListener("blur", () => {
+        if (!stompClient || !stompClient.connected) {
+            connect();
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+Users_Tabe		Question_Table			Quizz_Table		Class_Table		Student_Table			Staff_Table		Result_Table
+user_name		question			quizz_title		student_id		name				class			result_id
+password		answer				quizz_time		staff_id		class				subject			mark
+user_id			question_type			class_alloted		subject			subjects			name			student_id
+user_Roll		marks_for_the_question		total_marks		class			age				age			class_id
+			subject				quizz_id		class_id		student_id			staff_id		staff_id
+			question_topic			pass_martk		institution_id		user_id				user_id			result_id
+			question_id			no_of_question					institution_id			institution_id		pass_status
+			question_made_by		total_question
+							question_ids
+			
+
+
+
+User_service		Question_Service
+
+
+Institution_Table	Admin_Table
+institution_id		admin_id
+institution_name	user_id
+institution_admin	institution_id

@@ -1,0 +1,10 @@
+2025-03-08 16:55:22.084382+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERDETAIL" not found; SQL statement:
+Select * from UserDetail where user_Name = ? and password = ? [42102-232]
+2025-03-08 16:55:28.376193+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERDETAIL" not found; SQL statement:
+Select * from UserDetail where user_Name = ? and password = ? [42102-232]
+2025-03-08 23:56:43.196695+05:30 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "SELECT * FROM CARDS \000d\000ainsert [*]into CARDS values(123456789,'credit','muthu',630302)"; SQL statement:
+SELECT * FROM CARDS 
+insert into CARDS values(123456789,'credit','muthu',630302) [42000-232]
